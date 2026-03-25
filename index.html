@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnX - Online Courses</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7fa;
+}
+
+/* Header */
+header {
+  background: #0d6efd;
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header button {
+  padding: 8px 15px;
+  border: none;
+  background: white;
+  color: #0d6efd;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+/* Hero */
+.hero {
+  text-align: center;
+  padding: 50px;
+}
+
+.hero h1 {
+  font-size: 40px;
+}
+
+/* Courses */
+.courses {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.course {
+  background: white;
+  width: 250px;
+  margin: 15px;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.course button {
+  background: #0d6efd;
+  color: white;
+  border: none;
+  padding: 10px;
+  margin-top: 10px;
+  width: 100%;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+  background: white;
+  width: 300px;
+  margin: 100px auto;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+  margin: 10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>LearnX</h2>
+  <button onclick="openLogin()">Login</button>
+</header>
+
+<section class="hero">
+  <h1>Upgrade Your Skills 🚀</h1>
+  <p>Learn from top courses and grow your career</p>
+</section>
+
+<section class="courses">
+  <div class="course">
+    <h3>Web Development</h3>
+    <p>HTML, CSS, JS Complete</p>
+    <button onclick="buyCourse('Web Development')">Buy ₹499</button>
+  </div>
+
+  <div class="course">
+    <h3>Python Programming</h3>
+    <p>Beginner to Advanced</p>
+    <button onclick="buyCourse('Python')">Buy ₹399</button>
+  </div>
+
+  <div class="course">
+    <h3>Digital Marketing</h3>
+    <p>SEO & Ads Mastery</p>
+    <button onclick="buyCourse('Marketing')">Buy ₹299</button>
+  </div>
+</section>
+
+<!-- Login Modal -->
+<div class="modal" id="loginModal">
+  <div class="modal-content">
+    <h3>Login</h3>
+    <input type="text" placeholder="Email">
+    <input type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+
+<script>
+function openLogin() {
+  document.getElementById("loginModal").style.display = "block";
+}
+
+function login() {
+  alert("Login Successful ✅");
+  document.getElementById("loginModal").style.display = "none";
+}
+
+function buyCourse(course) {
+  alert("You selected " + course + " course 🎉 (Payment Demo)");
+}
+</script>
+
+</body>
+</html>
